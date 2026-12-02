@@ -10,6 +10,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from tcsexam.canary import with_canary
 from tcsexam.cli import main
 from tcsexam.export import (DECISIONS_PATH, FILES_PATH, REPREPARABLE_SOURCE_ARCHIVES,
                             export_source)
@@ -27,7 +28,8 @@ class SourceExport(unittest.TestCase):
             self.write(name, 'generated fixture')
         report = export_source(self.root, self.output)
         for name in sources:
-            self.assertEqual((self.output / name).read_text(), 'source fixture')
+            expected = with_canary(name, b'source fixture').decode('utf-8')
+            self.assertEqual((self.output / name).read_text(), expected)
         for name in generated:
             self.assertFalse((self.output / name).exists())
         self.assertEqual(report['excluded_counts']['website_source'], 1)

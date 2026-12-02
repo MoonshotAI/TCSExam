@@ -7,6 +7,7 @@ import shutil
 import stat
 import tempfile
 
+from .canary import canary_style, with_canary
 from .checks import validate
 from .layout import load
 from .oracle_answers import is_oracle_answer_path
@@ -225,7 +226,7 @@ def _plan(root, output, skips):
     return plan, excluded
 
 
-def _copy_regular_file(source, destination, normalize_modes=False):
+def _copy_regular_file(source, destination, normalize_modes=False, relative=""):
     flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0)
     descriptor = os.open(source, flags)
     with os.fdopen(descriptor, "rb") as inp:
@@ -234,7 +235,10 @@ def _copy_regular_file(source, destination, normalize_modes=False):
             raise ValueError(f"Source is no longer a regular file: {source}")
         destination.parent.mkdir(parents=True, exist_ok=True)
         with destination.open("xb") as out:
-            shutil.copyfileobj(inp, out, 1024 * 1024)
+            if canary_style(relative) is not None:
+                out.write(with_canary(relative, inp.read()))
+            else:
+                shutil.copyfileobj(inp, out, 1024 * 1024)
             mode = stat.S_IMODE(info.st_mode)
             if normalize_modes:
                 mode = 0o755 if mode & 0o111 else 0o644
@@ -264,7 +268,7 @@ def export_source(root, output, normalize_modes=False):
     byte_count = 0
     try:
         for relative, source in plan:
-            byte_count += _copy_regular_file(source, staging / relative, normalize_modes)
+            byte_count += _copy_regular_file(source, staging / relative, normalize_modes, relative)
             files += 1
         if normalize_modes:
             # mkdir inherits the maintainer's umask too. Normalize the root
