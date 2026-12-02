@@ -291,7 +291,11 @@ diagrams.rectilinear=()=>{
   const ps=[[70,186],[140,72],[220,175],[300,54],[371,184]];let s='';for(let x=70;x<=371;x+=30)s+=line([x,30],[x,218],'di-faint');for(let y=38;y<=218;y+=30)s+=line([45,y],[400,y],'di-faint');
   return s+p('M70 186V72H140V175H220V54H300V184H371','di-hot')+nodes(ps)+text(220,249,'horizontal distance + vertical distance');
 };
-diagrams.influence=()=>rect(55,74,133,66,'di-cell')+text(122,115,'0101','di-mono')+rect(253,74,133,66,'di-tile')+text(320,115,'0111','di-mono')+arrow([197,107],[244,107])+text(220,59,'flip coordinate i')+text(122,178,'p(x)')+text(320,178,'p(xⁱ)')+text(220,231,'measure the squared change');
+const drawingFooters = {
+  influence: [220,231,'measure the squared change'], communication: [296,232,'communication matrix'],
+  multiply: [220,218,'how close can the exponent get to two?'], permanent: [220,228,'one entry from each row and column'],
+};
+diagrams.influence=()=>rect(55,74,133,66,'di-cell')+text(122,115,'0101','di-mono')+rect(253,74,133,66,'di-tile')+text(320,115,'0111','di-mono')+arrow([197,107],[244,107])+text(220,59,'flip coordinate i')+text(122,178,'p(x)')+text(320,178,'p(xⁱ)');
 diagrams.nonzero=()=>rect(66,65,124,124,'di-region',3)+text(128,138,'A','di-question')+text(216,135,'×','di-mark')+[0,1,2,3].map((v,i)=>rect(239,65+i*32,33,27,'di-tile')+text(255,83+i*32,`x${['₁','₂','₃','₄'][i]}`,'di-mono')).join('')+text(303,135,'=','di-mark')+[0,1,2,3].map((v,i)=>rect(329,65+i*32,39,27,'di-cell')+text(349,83+i*32,'≠0','di-mono')).join('')+text(128,51,'invertible')+text(255,51,'xᵢ ≠ 0')+text(220,231,'both vectors avoid zero in every coordinate');
 diagrams['directed-cycle']=()=>{
   const ps=ring(7,85);return ps.map((a,i)=>arrow(a,ps[(i+1)%7],'di-hot')+arrow(a,ps[(i+2)%7],'di-faint')).join('')+nodes(ps)+text(220,250,'out-degree forces a short directed cycle?');
@@ -310,7 +314,7 @@ diagrams.composition=()=>{
 export const communicationExample = [[0,0,0,0],[0,1,0,1],[0,0,1,1],[0,1,1,0]];
 diagrams.communication=()=>{
   let s='';for(let r=0;r<4;r++)for(let c=0;c<4;c++){const v=communicationExample[r][c];s+=rect(220+c*38,42+r*39,33,33,v?'di-tile':'di-cell',2)+text(236+c*38,64+r*39,v,'di-mono');}
-  return s+circle(76,78,24,'di-tile')+text(76,83,'A','di-mark')+circle(76,178,24,'di-cell')+text(76,183,'B','di-mark')+arrow([68,109],[68,147])+arrow([86,147],[86,109])+line([109,78],[205,78],'di-dash')+text(128,121,'bits')+text(296,232,'communication matrix');
+  return s+circle(76,78,24,'di-tile')+text(76,83,'A','di-mark')+circle(76,178,24,'di-cell')+text(76,183,'B','di-mark')+arrow([68,109],[68,147])+arrow([86,147],[86,109])+line([109,78],[205,78],'di-dash')+text(128,121,'bits');
 };
 diagrams.hamilton=()=>{
   const {ps,es}=petersen(),route=[0,1,2,3,4,9,6,8,5,7];return edges(ps,es)+edges(ps,route.slice(1).map((v,i)=>[route[i],v]),'di-hot di-flow')+nodes(ps)+text(220,247,'a Hamiltonian path in the Petersen graph');
@@ -329,11 +333,11 @@ diagrams.branching=()=>{
   for(let c=0;c<6;c++)for(let r=0;r<4;r++)s+=circle(62+c*63,53+r*49,5,c===0&&r===0?'di-solid':'di-node');return s+text(220,240,'four states per layer · read each bit once');
 };
 function smallMatrix(x,y,name){let s='';for(let i=0;i<3;i++)for(let j=0;j<3;j++)s+=rect(x+j*22,y+i*22,19,19,(i+j)%3?'di-tile':'di-cell',1);return s+text(x+31,y-13,name,'di-mark');}
-diagrams.multiply=()=>smallMatrix(53,90,'A')+text(147,134,'×','di-mark')+smallMatrix(184,90,'B')+text(278,134,'=','di-mark')+smallMatrix(314,90,'C')+text(220,218,'how close can the exponent get to two?');
+diagrams.multiply=()=>smallMatrix(53,90,'A')+text(147,134,'×','di-mark')+smallMatrix(184,90,'B')+text(278,134,'=','di-mark')+smallMatrix(314,90,'C');
 diagrams.matching=()=>{
   const a=[52,106,160,214].map(y=>[105,y]),b=[52,106,160,214].map(y=>[328,y]);return [[0,0],[0,1],[1,0],[2,1],[2,3],[3,2]].map(([i,j])=>line(a[i],b[j],'di-faint')).join('')+[[0,1],[1,0],[3,2]].map(([i,j])=>line(a[i],b[j],'di-hot')).join('')+nodes([...a,...b])+text(105,28,'arriving')+text(328,28,'available');
 };
-diagrams.permanent=()=>smallMatrix(67,84,'A')+arrow([159,116],[223,116])+text(321,101,'a₁₁a₂₂a₃₃','di-mono')+text(321,137,'+ a₁₂a₂₃a₃₁','di-mono')+text(321,173,'+ ⋯','di-mark')+text(220,228,'one entry from each row and column');
+diagrams.permanent=()=>smallMatrix(67,84,'A')+arrow([159,116],[223,116])+text(321,101,'a₁₁a₂₂a₃₃','di-mono')+text(321,137,'+ a₁₂a₂₃a₃₁','di-mono')+text(321,173,'+ ⋯','di-mark');
 diagrams.sumset=()=>{
   const a=[1,3,5,7],b=[2,4,6,8,10,12,14];return text(40,90,'A','di-mark')+a.map(v=>circle(102+v*18,86,6,'di-solid')).join('')+text(40,178,'A+A','di-mark')+b.map(v=>circle(76+v*18,174,6,'di-node')).join('')+arrow([220,109],[220,144])+text(220,235,'small doubling · additive structure');
 };
@@ -354,10 +358,12 @@ diagrams['parity-tree']=()=>{
   return edges(ps,[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]])+ps.map(([x,y],i)=>i<3?rect(x-46,y-18,92,36,'di-tile')+text(x,y+5,['x₁⊕x₂','x₃⊕x₄','x₁⊕x₃'][i],'di-mono'):circle(x,y,14,'di-node')+text(x,y+5,i%2,'di-mono')).join('')+text(220,246,'each query asks for the parity of a subset');
 };
 
-export function renderIllustration(task,{thumbnail=false,motion=false}={}) {
+export function renderIllustration(task,{thumbnail=false,motion=false,externalCaption=false}={}) {
   const draw=diagrams[task.drawing];
   if(!draw)throw new Error(`Missing illustration ${task.id}: ${task.drawing}`);
-  const content = draw();
-  return `<svg class="task-illustration" viewBox="0 0 440 270" ${thumbnail?'aria-hidden="true"':`role="img" aria-label="${esc(task.diagramCaption)}"`} focusable="false">${motion?`<g class="pv-scene">${content}</g>`:content}</svg>`;
+  const footer = drawingFooters[task.drawing];
+  const content = draw() + (footer && !externalCaption ? text(...footer) : '');
+  const viewBox = footer && externalCaption ? '0 8 440 206' : '0 0 440 270';
+  return `<svg class="task-illustration" viewBox="${viewBox}" ${thumbnail?'aria-hidden="true"':`role="img" aria-label="${esc(task.diagramCaption)}"`} focusable="false">${motion?`<g class="pv-scene">${content}</g>`:content}</svg>`;
 }
 export const drawingNames=Object.keys(diagrams);

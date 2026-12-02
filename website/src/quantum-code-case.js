@@ -42,7 +42,7 @@ export function renderQuantumCode() {
       ${Array.from({length: 25}, (_, i) => `<button type="button" data-qubit="${i}" data-error="${word[i]}" aria-label="Qubit ${i + 1}: ${word[i] === 'I' ? 'no error' : word[i] + ' error'}." disabled><small aria-hidden="true">${i + 1}</small><span aria-hidden="true">${word[i] === 'I' ? '·' : word[i]}</span></button>`).join('')}
     </div>
     <p class="quantum-instruction">Select a cell to change its error.</p>
-    <div class="quantum-presets" role="group" aria-label="Verified error examples"><button type="button" data-quantum-example="five" aria-pressed="true" disabled>5-qubit example</button><button type="button" data-quantum-example="six" aria-pressed="false" disabled>6-qubit limit</button><button type="button" data-quantum-reset disabled>Reset</button></div>
+    <div class="quantum-presets" role="group" aria-label="Verified error examples"><button type="button" data-quantum-example="five" aria-pressed="true" disabled>5-qubit example</button><button type="button" data-quantum-example="six" aria-pressed="false" disabled>6-qubit example</button><button type="button" data-quantum-reset disabled>Reset</button></div>
     <div class="quantum-comparison">
       ${codes.map(([id, code, label]) => `<div class="quantum-code-row" data-quantum-code="${id}" data-outcome="${quantumOutcome(code.generators_xz, word)}"><div class="quantum-code-label"><strong>${label}</strong><span class="quantum-outcome">${labels[quantumOutcome(code.generators_xz, word)]}</span></div></div>`).join('')}
     </div>

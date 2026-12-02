@@ -1,0 +1,36 @@
+.news-timeline { --trend-ink: var(--open); --trend-tint: #f3e4ea; }
+#news-trend-title { margin: 0 0 6px; color: var(--ink); font: 500 15px/1.45 var(--sans); }
+.trend-plot { grid-column: 1/-1; grid-row: 1; min-width: 0; contain: inline-size; padding-block: 32px 25px; }
+.trend-area { position: relative; height: clamp(86px,8.2vw,112px); }
+.trend-drawing, .trend-guides { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.trend-line { fill: none; stroke: var(--trend-ink); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+.trend-tick { position: absolute; display: flex; align-items: center; inset-inline: 0; top: var(--y); height: 0; border-top: 1px dashed #e4e0e3; }
+.trend-tick:first-child { border-top: 1px solid #d1cdd0; }
+.trend-tick > span { position: sticky; left: 0; padding-inline: 1px 5px; background: var(--paper); color: #66616a; font: 400 12px/1 var(--mono); }
+.trend-point { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%,-50%); width: min(84px,calc(100% / var(--days))); height: 44px; color: var(--ink); cursor: pointer; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.trend-badge, .trend-node, .trend-note { position: absolute; left: 50%; }
+.trend-badge { bottom: calc(50% + 7px); transform: translateX(-50%); display: inline-flex; align-items: center; gap: 4px; padding: 1px 4px; border-radius: 4px; background: var(--paper); }
+.trend-badge strong { margin-right: 2px; color: #74324c; font: 600 17px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.trend-badge img { display: block; width: 15px; height: 15px; object-fit: contain; }
+.trend-node { top: 50%; width: 9px; height: 9px; transform: translate(-50%,-50%); border: 2px solid var(--trend-ink); border-radius: 50%; background: var(--trend-ink); box-shadow: var(--trend-halo,0 0 0 2px var(--paper)); }
+.trend-point[data-partial-only] .trend-node { background: var(--paper); }
+.trend-note { top: calc(50% + 7px); transform: translateX(-50%); padding: 0 2px; white-space: nowrap; color: #625763; background: var(--paper); font: 400 12px/1.25 var(--sans); }
+.trend-point:is(:hover,:focus-visible) { --trend-halo: 0 0 0 4px var(--trend-tint); }
+.trend-point:focus-visible { outline: 2px solid var(--open); outline-offset: 0; border-radius: 5px; }
+.news-timeline .timeline-date { padding: 0 0 10px; border-color: var(--line); text-align: center; font-size: 13px; }
+.news-timeline .timeline-date::after { content: ''; position: absolute; left: 50%; bottom: -4px; height: 7px; border-left: 1px solid #9fa3ab; }
+@media screen {
+  @container news (width < 780px) {
+    #news-trend-title { margin-bottom: 1px; font-size: 14px; }
+    .timeline-window .trend-plot { display: none; }
+    .trend-area { height: 78px; }
+    .trend-plot { padding-block: 28px 18px; }
+    .trend-badge { gap: 3px; }
+    .trend-badge strong { font-size: 15px; }
+    .trend-badge img { width: 13px; height: 13px; }
+    .trend-note { font-size: 11px; }
+    .news-timeline .timeline-tab { grid-row: 2; }
+  }
+}
+@media (forced-colors: active) { .trend-node { background: CanvasText; border-color: CanvasText; } .trend-line { stroke: CanvasText; } .trend-point[data-partial-only] .trend-node { background: Canvas; } }
+@media print { .trend-area { height: 90px; } .trend-plot { break-inside: avoid; } }

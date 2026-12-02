@@ -1,4 +1,4 @@
-import{i as e,o as t,r as n,s as r,t as i}from"./conjecture-note-CGvHYvhp.js";/* empty css                  */var a=new Set(`path bidding arithmetic cube cactus parity forest
+import{i as e,o as t,r as n,s as r,t as i}from"./news-CiBFcw0_.js";/* empty css                  */var a=new Set(`path bidding arithmetic cube cactus parity forest
   coloring routing feedback dominating partition clique cut qap qbf synthesis
   tour treewidth ramsey cage c5 integrality graph-gap directed-cycle decision
   edge-query paley extension composition hamilton branching matching ryser

@@ -32,8 +32,12 @@ import { dataUrl } from "./data-url.js";
 import {conjectureNoteRef} from './conjecture-note.js';
 import {mountConjectureNotes} from './conjecture-note-interactions.js';
 import './conjecture-note.css';
+import './news.css';
+import './news-trend.css';
+import {mountNewsScroll} from './news-scroll.js';
 
 mountConjectureNotes();
+mountNewsScroll(document.querySelector('.news-timeline'));
 
 const initialUrl = normalizeResultsAnchor(new URL(location.href));
 if (initialUrl.href !== location.href) history.replaceState(history.state, "", initialUrl);
