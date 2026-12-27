@@ -59,9 +59,9 @@ PIN = re.compile(r"[^\s<>]+@sha256:[0-9a-f]{64}")
 
 
 def test_all_140_runtime_products_are_present():
-    assert len(DEVELOPMENT) == 70
-    assert len(VERIFIER) == 70
-    assert len(RUNTIMES) == 140
+    assert len(DEVELOPMENT) == 71
+    assert len(VERIFIER) == 71
+    assert len(RUNTIMES) == 142
     assert {row["runtime_role"] for row in RUNTIMES} == {"development", "verifier"}
 
 
@@ -93,7 +93,7 @@ def test_public_base_assignment_and_derived_product_history():
     counts = {COMMON_BASE: 0, DERIVED_BASE: 0}
     for row in DEVELOPMENT:
         counts[row["historical_base"]] += 1
-    assert counts == {COMMON_BASE: 56, DERIVED_BASE: 14}
+    assert counts == {COMMON_BASE: 57, DERIVED_BASE: 14}
     derived = RECORDS[DERIVED_BASE]
     discrete = RECORDS[runtime_identity("tasks/theorem/discrete-bidding-games", "development")]
     assert derived["image_digest"] == discrete["image_digest"]
@@ -192,11 +192,11 @@ def test_missing_verifiers_start_without_historical_acceptance_claims():
     previous = copy.deepcopy(DATA)
     removed = {row['id'] for row in VERIFIER
                if row.get('generated_by') == 'lean-independent-verifier'}
-    assert len(removed) == 55
+    assert len(removed) == 56
     previous['images'] = [row for row in previous['images'] if row.get('id') not in removed]
     regenerated = with_build_recipes(ROOT, previous)
     added = [row for row in regenerated['images'] if row.get('id') in removed]
-    assert len(added) == 55
+    assert len(added) == 56
     for row in added:
         assert row['product_prepared'] is False
         assert row['runtime_verified'] is False
