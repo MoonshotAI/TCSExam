@@ -30,7 +30,7 @@ class Runtime(unittest.TestCase):
         from harbor.models.trial.config import AgentConfig, EnvironmentConfig
         from harbor.trial.network_policy import resolve_trial_network_plan
         files = sorted((repository() / 'tasks').rglob('task.toml'))
-        self.assertEqual(len(files), 130)
+        self.assertEqual(len(files), 131)
         agent = AgentConfig(name='kimi-code', extra_allowed_hosts=['provider.example.invalid'])
         environment = EnvironmentConfig(type='docker')
         for path in files:
